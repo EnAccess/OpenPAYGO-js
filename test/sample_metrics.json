@@ -1,0 +1,1022 @@
+[
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": null,
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ]
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ]
+    }
+  },
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": "sa",
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ],
+      "auth": "sa5eff1e2e59834ce5"
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ],
+      "a": "sa5eff1e2e59834ce5"
+    }
+  },
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": "ta",
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ],
+      "auth": "tabecb635aa8ce2910"
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ],
+      "a": "tabecb635aa8ce2910"
+    }
+  },
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": "ca",
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ],
+      "auth": "ca38d2fa5598461277"
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ],
+      "a": "ca38d2fa5598461277"
+    }
+  },
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": "da",
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ],
+      "auth": "dae0a29f9e41ff3c17"
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ],
+      "a": "da36bbcf5643ae09f9"
+    }
+  },
+  {
+    "serial_number": "A111222",
+    "key": "bc41ec9530f6dac86b1a29ab82edc5fb",
+    "timestamp": 1611583070,
+    "request_count": 5,
+    "data_format": {
+      "id": 12,
+      "data_order": ["token_count", "tampered", "firmware_version"],
+      "historical_data_interval": -60,
+      "historical_data_order": [
+        "panel_voltage",
+        "battery_voltage",
+        "panel_current",
+        "battery_current",
+        "usb_load_1_current",
+        "usb_load_2_current",
+        "overload_alert",
+        "timestamp"
+      ]
+    },
+    "data": {
+      "token_count": 13,
+      "tampered": false,
+      "firmware_version": "1.14.2"
+    },
+    "historical_data": [
+      {
+        "panel_voltage": 17.5,
+        "battery_voltage": 12.5,
+        "panel_current": 2.2,
+        "battery_current": 3.2
+      },
+      {
+        "panel_voltage": 15.7,
+        "battery_voltage": 12.6,
+        "panel_current": 2.2,
+        "battery_current": 3.2,
+        "usb_load_1_current": 0.7
+      }
+    ],
+    "auth_method": "ra",
+    "simple_request": {
+      "serial_number": "A111222",
+      "data_format_id": 12,
+      "timestamp": 1611583070,
+      "request_count": 5,
+      "data": {
+        "token_count": 13,
+        "tampered": false,
+        "firmware_version": "1.14.2"
+      },
+      "historical_data": [
+        {
+          "panel_voltage": 17.5,
+          "battery_voltage": 12.5,
+          "panel_current": 2.2,
+          "battery_current": 3.2
+        },
+        {
+          "panel_voltage": 15.7,
+          "battery_voltage": 12.6,
+          "panel_current": 2.2,
+          "battery_current": 3.2,
+          "usb_load_1_current": 0.7
+        }
+      ],
+      "auth": "rad643dd7d59f1ebf1"
+    },
+    "condensed_request": {
+      "sn": "A111222",
+      "df": 12,
+      "ts": 1611583070,
+      "rc": 5,
+      "d": [13, false, "1.14.2"],
+      "hd": [
+        [17.5, 12.5, 2.2, 3.2],
+        [15.7, 12.6, 2.2, 3.2, 0.7]
+      ],
+      "a": "ra10d4205fba009054"
+    }
+  },
+  {
+    "serial_number": "TEST220000001",
+    "key": "dac86b1a29ab82edc5fbbc41ec9530f6",
+    "request_count": 132,
+    "data_format": {
+      "id": 7,
+      "data_order": [
+        "token_count",
+        "tampered",
+        "firmware_version",
+        "active_seconds_left_requested"
+      ],
+      "historical_data_order": ["battery_voltage"]
+    },
+    "data": {
+      "token_count": 3,
+      "firmware_version": "2.0.1",
+      "active_seconds_left_requested": true
+    },
+    "historical_data": [],
+    "auth_method": null,
+    "simple_request": {
+      "serial_number": "TEST220000001",
+      "data_format_id": 7,
+      "request_count": 132,
+      "data": {
+        "token_count": 3,
+        "firmware_version": "2.0.1",
+        "active_seconds_left_requested": true
+      },
+      "historical_data": []
+    },
+    "condensed_request": {
+      "sn": "TEST220000001",
+      "df": 7,
+      "rc": 132,
+      "d": [3, null, "2.0.1", true],
+      "hd": []
+    }
+  },
+  {
+    "serial_number": "TEST220000001",
+    "key": "dac86b1a29ab82edc5fbbc41ec9530f6",
+    "request_count": 132,
+    "data_format": {
+      "id": 7,
+      "data_order": [
+        "token_count",
+        "tampered",
+        "firmware_version",
+        "active_seconds_left_requested"
+      ],
+      "historical_data_order": ["battery_voltage"]
+    },
+    "data": {
+      "token_count": 3,
+      "firmware_version": "2.0.1",
+      "active_seconds_left_requested": true
+    },
+    "historical_data": [],
+    "auth_method": "sa",
+    "simple_request": {
+      "serial_number": "TEST220000001",
+      "data_format_id": 7,
+      "request_count": 132,
+      "data": {
+        "token_count": 3,
+        "firmware_version": "2.0.1",
+        "active_seconds_left_requested": true
+      },
+      "historical_data": [],
+      "auth": "saac141c630ada8866"
+    },
+    "condensed_request": {
+      "sn": "TEST220000001",
+      "df": 7,
+      "rc": 132,
+      "d": [3, null, "2.0.1", true],
+      "hd": [],
+      "a": "saac141c630ada8866"
+    }
+  },
+  {
+    "serial_number": "TEST220000001",
+    "key": "dac86b1a29ab82edc5fbbc41ec9530f6",
+    "request_count": 132,
+    "data_format": {
+      "id": 7,
+      "data_order": [
+        "token_count",
+        "tampered",
+        "firmware_version",
+        "active_seconds_left_requested"
+      ],
+      "historical_data_order": ["battery_voltage"]
+    },
+    "data": {
+      "token_count": 3,
+      "firmware_version": "2.0.1",
+      "active_seconds_left_requested": true
+    },
+    "historical_data": [],
+    "auth_method": "ca",
+    "simple_request": {
+      "serial_number": "TEST220000001",
+      "data_format_id": 7,
+      "request_count": 132,
+      "data": {
+        "token_count": 3,
+        "firmware_version": "2.0.1",
+        "active_seconds_left_requested": true
+      },
+      "historical_data": [],
+      "auth": "caa27259b19862baea"
+    },
+    "condensed_request": {
+      "sn": "TEST220000001",
+      "df": 7,
+      "rc": 132,
+      "d": [3, null, "2.0.1", true],
+      "hd": [],
+      "a": "caa27259b19862baea"
+    }
+  },
+  {
+    "serial_number": "TEST220000001",
+    "key": "dac86b1a29ab82edc5fbbc41ec9530f6",
+    "request_count": 132,
+    "data_format": {
+      "id": 7,
+      "data_order": [
+        "token_count",
+        "tampered",
+        "firmware_version",
+        "active_seconds_left_requested"
+      ],
+      "historical_data_order": ["battery_voltage"]
+    },
+    "data": {
+      "token_count": 3,
+      "firmware_version": "2.0.1",
+      "active_seconds_left_requested": true
+    },
+    "historical_data": [],
+    "auth_method": "da",
+    "simple_request": {
+      "serial_number": "TEST220000001",
+      "data_format_id": 7,
+      "request_count": 132,
+      "data": {
+        "token_count": 3,
+        "firmware_version": "2.0.1",
+        "active_seconds_left_requested": true
+      },
+      "historical_data": [],
+      "auth": "da273a53e25a60b4a4"
+    },
+    "condensed_request": {
+      "sn": "TEST220000001",
+      "df": 7,
+      "rc": 132,
+      "d": [3, null, "2.0.1", true],
+      "hd": [],
+      "a": "da4be5f84f85f496cb"
+    }
+  },
+  {
+    "serial_number": "TEST220000001",
+    "key": "dac86b1a29ab82edc5fbbc41ec9530f6",
+    "request_count": 132,
+    "data_format": {
+      "id": 7,
+      "data_order": [
+        "token_count",
+        "tampered",
+        "firmware_version",
+        "active_seconds_left_requested"
+      ],
+      "historical_data_order": ["battery_voltage"]
+    },
+    "data": {
+      "token_count": 3,
+      "firmware_version": "2.0.1",
+      "active_seconds_left_requested": true
+    },
+    "historical_data": [],
+    "auth_method": "ra",
+    "simple_request": {
+      "serial_number": "TEST220000001",
+      "data_format_id": 7,
+      "request_count": 132,
+      "data": {
+        "token_count": 3,
+        "firmware_version": "2.0.1",
+        "active_seconds_left_requested": true
+      },
+      "historical_data": [],
+      "auth": "raec0c4c1ebed75b1b"
+    },
+    "condensed_request": {
+      "sn": "TEST220000001",
+      "df": 7,
+      "rc": 132,
+      "d": [3, null, "2.0.1", true],
+      "hd": [],
+      "a": "raea1dc98a6b81db40"
+    }
+  },
+  {
+    "serial_number": "OP123456789",
+    "key": "0123456789abcdef0123456789abcdef",
+    "timestamp": 1695394897,
+    "data_format": {
+      "historical_data_order": [
+        "timestamp",
+        "battery_voltage",
+        "overload_alert"
+      ]
+    },
+    "data": {},
+    "historical_data": [
+      {
+        "timestamp": 1695391297,
+        "battery_voltage": 12.8
+      },
+      {
+        "timestamp": 1695394897,
+        "battery_voltage": 12.4,
+        "overload_alert": 1
+      }
+    ],
+    "auth_method": null,
+    "simple_request": {
+      "serial_number": "OP123456789",
+      "data_format": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "timestamp": 1695394897,
+      "data": {},
+      "historical_data": [
+        {
+          "timestamp": 1695391297,
+          "battery_voltage": 12.8
+        },
+        {
+          "timestamp": 1695394897,
+          "battery_voltage": 12.4,
+          "overload_alert": 1
+        }
+      ]
+    },
+    "condensed_request": {
+      "sn": "OP123456789",
+      "dfo": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "ts": 1695394897,
+      "d": [],
+      "hd": [
+        [1695391297, 12.8],
+        [1695394897, 12.4, 1]
+      ]
+    }
+  },
+  {
+    "serial_number": "OP123456789",
+    "key": "0123456789abcdef0123456789abcdef",
+    "timestamp": 1695394897,
+    "data_format": {
+      "historical_data_order": [
+        "timestamp",
+        "battery_voltage",
+        "overload_alert"
+      ]
+    },
+    "data": {},
+    "historical_data": [
+      {
+        "timestamp": 1695391297,
+        "battery_voltage": 12.8
+      },
+      {
+        "timestamp": 1695394897,
+        "battery_voltage": 12.4,
+        "overload_alert": 1
+      }
+    ],
+    "auth_method": "sa",
+    "simple_request": {
+      "serial_number": "OP123456789",
+      "data_format": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "timestamp": 1695394897,
+      "data": {},
+      "historical_data": [
+        {
+          "timestamp": 1695391297,
+          "battery_voltage": 12.8
+        },
+        {
+          "timestamp": 1695394897,
+          "battery_voltage": 12.4,
+          "overload_alert": 1
+        }
+      ],
+      "auth": "saaf5e1849e9a34b26"
+    },
+    "condensed_request": {
+      "sn": "OP123456789",
+      "dfo": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "ts": 1695394897,
+      "d": [],
+      "hd": [
+        [1695391297, 12.8],
+        [1695394897, 12.4, 1]
+      ],
+      "a": "saaf5e1849e9a34b26"
+    }
+  },
+  {
+    "serial_number": "OP123456789",
+    "key": "0123456789abcdef0123456789abcdef",
+    "timestamp": 1695394897,
+    "data_format": {
+      "historical_data_order": [
+        "timestamp",
+        "battery_voltage",
+        "overload_alert"
+      ]
+    },
+    "data": {},
+    "historical_data": [
+      {
+        "timestamp": 1695391297,
+        "battery_voltage": 12.8
+      },
+      {
+        "timestamp": 1695394897,
+        "battery_voltage": 12.4,
+        "overload_alert": 1
+      }
+    ],
+    "auth_method": "ta",
+    "simple_request": {
+      "serial_number": "OP123456789",
+      "data_format": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "timestamp": 1695394897,
+      "data": {},
+      "historical_data": [
+        {
+          "timestamp": 1695391297,
+          "battery_voltage": 12.8
+        },
+        {
+          "timestamp": 1695394897,
+          "battery_voltage": 12.4,
+          "overload_alert": 1
+        }
+      ],
+      "auth": "ta7d1c3a3950c1f15a"
+    },
+    "condensed_request": {
+      "sn": "OP123456789",
+      "dfo": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "ts": 1695394897,
+      "d": [],
+      "hd": [
+        [1695391297, 12.8],
+        [1695394897, 12.4, 1]
+      ],
+      "a": "ta7d1c3a3950c1f15a"
+    }
+  },
+  {
+    "serial_number": "OP123456789",
+    "key": "0123456789abcdef0123456789abcdef",
+    "timestamp": 1695394897,
+    "data_format": {
+      "historical_data_order": [
+        "timestamp",
+        "battery_voltage",
+        "overload_alert"
+      ]
+    },
+    "data": {},
+    "historical_data": [
+      {
+        "timestamp": 1695391297,
+        "battery_voltage": 12.8
+      },
+      {
+        "timestamp": 1695394897,
+        "battery_voltage": 12.4,
+        "overload_alert": 1
+      }
+    ],
+    "auth_method": "da",
+    "simple_request": {
+      "serial_number": "OP123456789",
+      "data_format": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "timestamp": 1695394897,
+      "data": {},
+      "historical_data": [
+        {
+          "timestamp": 1695391297,
+          "battery_voltage": 12.8
+        },
+        {
+          "timestamp": 1695394897,
+          "battery_voltage": 12.4,
+          "overload_alert": 1
+        }
+      ],
+      "auth": "daf1f5c3f0a4cac6ab"
+    },
+    "condensed_request": {
+      "sn": "OP123456789",
+      "dfo": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "ts": 1695394897,
+      "d": [],
+      "hd": [
+        [1695391297, 12.8],
+        [1695394897, 12.4, 1]
+      ],
+      "a": "dafccf4619d54308e4"
+    }
+  },
+  {
+    "serial_number": "OP123456789",
+    "key": "0123456789abcdef0123456789abcdef",
+    "timestamp": 1695394897,
+    "data_format": {
+      "historical_data_order": [
+        "timestamp",
+        "battery_voltage",
+        "overload_alert"
+      ]
+    },
+    "data": {},
+    "historical_data": [
+      {
+        "timestamp": 1695391297,
+        "battery_voltage": 12.8
+      },
+      {
+        "timestamp": 1695394897,
+        "battery_voltage": 12.4,
+        "overload_alert": 1
+      }
+    ],
+    "auth_method": "ra",
+    "simple_request": {
+      "serial_number": "OP123456789",
+      "data_format": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "timestamp": 1695394897,
+      "data": {},
+      "historical_data": [
+        {
+          "timestamp": 1695391297,
+          "battery_voltage": 12.8
+        },
+        {
+          "timestamp": 1695394897,
+          "battery_voltage": 12.4,
+          "overload_alert": 1
+        }
+      ],
+      "auth": "ra45e1fcae66eaefb1"
+    },
+    "condensed_request": {
+      "sn": "OP123456789",
+      "dfo": {
+        "historical_data_order": [
+          "timestamp",
+          "battery_voltage",
+          "overload_alert"
+        ]
+      },
+      "ts": 1695394897,
+      "d": [],
+      "hd": [
+        [1695391297, 12.8],
+        [1695394897, 12.4, 1]
+      ],
+      "a": "ra60d8506a006efe4e"
+    }
+  }
+]
