@@ -64,7 +64,9 @@ declare module "openpaygo" {
      * @param params.token - The token to decode.
      * @param params.secretKeyHex - The hexadecimal secret key for token decoding.
      * @param params.count - The usage count for the token.
-     * @param params.usedCounts - Optional array of previously used counts.
+     * @param params.usedCounts - Optional array of recently used counts, as returned in
+     *   `updatedCounts` by the last decoded token. If missing or empty, all tokens up to
+     *   `count` are considered already used.
      * @param params.startingCode - Optional initial code for token decoding.
      * @param params.valueDivider - Divider applied to the value (default is 1).
      * @param params.restrictedDigitSet - Boolean to indicate restricted digits.
