@@ -134,10 +134,10 @@ class MetricsResponseHandler {
 
   expectsTimeAnswer() {
     const data = this._getSimpleData()
-    return Boolean(
+    const timeRequested =
       data.active_until_timestamp_requested ||
-        data.active_seconds_left_requested
-    )
+      data.active_seconds_left_requested
+    return Boolean(timeRequested)
   }
 
   addTimeToAnswer(targetDatetime) {
