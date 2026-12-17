@@ -16,7 +16,7 @@ class OpenPAYGOMetricsShared {
     timestamp: "ts",
     auth: "a",
     request_count: "rc",
-    data_collection_timestamp: "dtc",
+    data_collection_timestamp: "dct",
     data_format_id: "df",
     data_format: "dfo",
     data: "d",
@@ -68,6 +68,10 @@ class OpenPAYGOMetricsShared {
 
   static convertToMetricsJson(data) {
     return JSON.stringify(data)
+  }
+
+  static isEmpty(value) {
+    return value == null || Object.keys(value).length === 0
   }
 
   static generateResponseSignatureFromData(
@@ -123,8 +127,10 @@ class OpenPAYGOMetricsShared {
         let payload = data.serial_number
         if (data.timestamp) payload += String(data.timestamp)
         if (data.request_count) payload += String(data.request_count)
-        if (data.data) payload += this.convertToMetricsJson(data.data)
-        if (data.historical_data)
+        // Empty data is left out of the payload
+        if (!this.isEmpty(data.data))
+          payload += this.convertToMetricsJson(data.data)
+        if (!this.isEmpty(data.historical_data))
           payload += this.convertToMetricsJson(data.historical_data)
         signature = this.generateHashString({ msg: payload, key: secretKey })
         break
@@ -164,20 +170,13 @@ class OpenPAYGOMetricsShared {
     return authMethod + signature
   }
 
+  // `key` is the secret key, as a hex string or as bytes (e.g. a Buffer)
   static generateHashString({ key, msg }) {
-    let buf
-    if (typeof key === "object") {
-      buf = key.buffer
-    } else {
-      buf = bigintConversion.hexToBuf(key, true)
-    }
-    const uint32View = new Uint32Array(buf)
-
-    const arrayBuffer = buf.slice(0, uint32View.byteLength)
-    const uint32Array = new Uint32Array(arrayBuffer)
-    const hash = siphash.hash_hex(uint32Array, msg)
-
-    return hash
+    const keyBytes =
+      typeof key === "string" ? this.loadSecretKeyFromHex(key) : key
+    // Copied, as the bytes of a Buffer may sit at any offset of a shared pool
+    const keyWords = new Uint32Array(Uint8Array.from(keyBytes).buffer)
+    return siphash.hash_hex(keyWords, msg)
   }
 
   static loadSecretKeyFromHex(secretKey) {
