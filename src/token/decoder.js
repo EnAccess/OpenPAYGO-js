@@ -73,7 +73,7 @@ class OpenPAYGOTokenDecoder {
       tokenType,
       count: newCount,
       updatedCounts,
-    } = OpenPAYGOTokenDecoder.#getActivationValueCountAndTypefromToken({
+    } = this.#getActivationValueCountAndTypefromToken({
       token,
       startingCode,
       keyHex: secretKeyHex,
@@ -94,7 +94,7 @@ class OpenPAYGOTokenDecoder {
     }
   }
 
-  static #getActivationValueCountAndTypefromToken({
+  #getActivationValueCountAndTypefromToken({
     token,
     startingCode,
     keyHex,
@@ -102,6 +102,11 @@ class OpenPAYGOTokenDecoder {
     restrictedDigitSet = false,
     usedCounts = undefined,
   }) {
+    if (!usedCounts || !usedCounts.length) {
+      // Missing or empty: the tracking starts here. Which of the tokens so far
+      // were used is unknown, and accepting one again would credit it twice
+      usedCounts = this.#markAllAsUsed(count)
+    }
     if (restrictedDigitSet) {
       token = shared.convertFrom4digitToken(token)
     }
@@ -113,12 +118,12 @@ class OpenPAYGOTokenDecoder {
     // obtain base of starting code
     const startCodeBase = shared.getTokenBase(startingCode)
 
-    let value = this.#decodeBase(startCodeBase, tokenBase)
+    let value = OpenPAYGOTokenDecoder.#decodeBase(startCodeBase, tokenBase)
     let maxCountTry
     if (value === TokenTypes.COUNTER_SYNC) {
-      maxCountTry = count + this.MAX_TOKEN_JUMP_COUNTER_SYNC + 1
+      maxCountTry = count + this.constructor.MAX_TOKEN_JUMP_COUNTER_SYNC + 1
     } else {
-      maxCountTry = count + this.MAX_TOKEN_JUMP + 1
+      maxCountTry = count + this.constructor.MAX_TOKEN_JUMP + 1
     }
 
     for (let cnt = 0; cnt < maxCountTry; cnt++) {
@@ -172,19 +177,17 @@ class OpenPAYGOTokenDecoder {
     }
   }
 
-  static #countIsValid(count, lastCount, value, type, usedCounts) {
+  #countIsValid(count, lastCount, value, type, usedCounts) {
+    const { MAX_TOKEN_JUMP, MAX_UNUSED_OLDER_TOKENS } = this.constructor
     if (value === shared.COUNTER_SYNC_VALUE) {
-      if (count > lastCount - this.MAX_TOKEN_JUMP) {
+      if (count > lastCount - MAX_TOKEN_JUMP) {
         return true
       }
     } else if (count > lastCount) {
       return true
-    } else if (this.MAX_UNUSED_OLDER_TOKENS > 0) {
-      if (count > lastCount - this.MAX_UNUSED_OLDER_TOKENS) {
-        if (
-          (!usedCounts || !usedCounts.includes(count)) &&
-          type === TokenTypes.ADD_TIME
-        ) {
+    } else if (MAX_UNUSED_OLDER_TOKENS > 0) {
+      if (count > lastCount - MAX_UNUSED_OLDER_TOKENS) {
+        if (!usedCounts.includes(count) && type === TokenTypes.ADD_TIME) {
           return true
         }
       }
@@ -192,13 +195,24 @@ class OpenPAYGOTokenDecoder {
     return false
   }
 
-  static #updateUsedCounts(pastUsedCounts, value, newCount, type) {
-    if (!pastUsedCounts || !pastUsedCounts.length) {
-      pastUsedCounts = []
+  // The used counts when all tokens up to `highestCount` count as used. Leaves
+  // out counts that are too old to be entered anyway
+  #markAllAsUsed(highestCount) {
+    const { MAX_UNUSED_OLDER_TOKENS } = this.constructor
+    const oldestCount = Math.max(0, highestCount - MAX_UNUSED_OLDER_TOKENS)
+    const usedCounts = []
+    for (let cnt = oldestCount; cnt <= highestCount; cnt++) {
+      usedCounts.push(cnt)
     }
-    let highestCount = pastUsedCounts.length ? Math.max(...pastUsedCounts) : 0
-    highestCount = newCount > highestCount ? newCount : highestCount
-    const bottomRange = highestCount - this.MAX_UNUSED_OLDER_TOKENS
+    return usedCounts
+  }
+
+  #updateUsedCounts(pastUsedCounts, value, newCount, type) {
+    const highestCount = Math.max(newCount, ...pastUsedCounts)
+    const bottomRange = Math.max(
+      0,
+      highestCount - this.constructor.MAX_UNUSED_OLDER_TOKENS
+    )
     const usedCounts = []
 
     if (

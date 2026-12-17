@@ -80,7 +80,7 @@ Decode tokens using token decoder
 // initialize token decoder
 const decoder = new require("openpaygo").Decoder()
 
-// decord token (type, value, count, updated_counts) using decodeToken function
+// decode token (type, value, count, updated_counts) using decodeToken function
 const { value, tokenType, count, updatedCounts } = decoder.decodeToken({
   token: "380589011",
   secretKeyHex: "bc41ec9530f6dac86b1a29ab82edc5fb",
@@ -95,6 +95,10 @@ console.log(count) // decoded token count
 console.log(tokenType) // decoded token type
 console.log(updatedCounts) // decoder token update count
 ```
+
+Older `ADD_TIME` tokens that were not used yet can be entered out of order, if they are less than `MAX_UNUSED_OLDER_TOKENS` (default: 16) below the highest count used. To allow this, save `updatedCounts` and pass it as `usedCounts` with the next token. If `usedCounts` is missing or empty, all tokens up to `count` are considered already used.
+
+An older token returns a `count` lower than the current one: do not lower the saved `count` in that case, or the tokens in between would be accepted again.
 
 ## Documentation
 
