@@ -21,7 +21,7 @@ class MetricsRequestHandler {
     }
 
     this.data = {}
-    this.historicalData = {}
+    this.historicalData = []
   }
 
   setRequestCount(requestCount) {
@@ -39,9 +39,9 @@ class MetricsRequestHandler {
   setHistoricalData(historicalData) {
     if (!this.dataFormat?.historical_data_interval) {
       for (const timeStep of historicalData) {
-        if (!timeStep.timestamp) {
+        if (!timeStep.timestamp && timeStep.relative_time === undefined) {
           throw new Error(
-            "Historical Data objects must have a timestamp if no historical_data_interval is defined."
+            "Historical Data objects must have a timestamp or relative_time if no historical_data_interval is defined."
           )
         }
       }
@@ -72,7 +72,7 @@ class MetricsRequestHandler {
   }
 
   getCondensedRequestPayload() {
-    const payload = this.getCondensedrequest()
+    const payload = this.getCondensedRequestObject()
     return OpenPAYGOMetricsShared.convertToMetricsJson(payload)
   }
 
@@ -81,13 +81,13 @@ class MetricsRequestHandler {
       throw new Error("No Data Format provided for condensed request")
     }
 
-    const dataOrder = this.dataFormat.data_order
-    if (this.data && !dataOrder) {
+    const dataOrder = this.dataFormat.data_order || []
+    if (!OpenPAYGOMetricsShared.isEmpty(this.data) && !dataOrder.length) {
       throw new Error("Data Format does not contain data_order")
     }
 
-    const historicalDataOrder = this.dataFormat.historical_data_order
-    if (this.historicalData && !historicalDataOrder) {
+    const historicalDataOrder = this.dataFormat.historical_data_order || []
+    if (this.historicalData.length && !historicalDataOrder.length) {
       throw new Error("Data Format does not contain historical_data_order")
     }
 
@@ -141,7 +141,7 @@ class MetricsRequestHandler {
         )
     }
 
-    return OpenPAYGOMetricsShared.convertDictKeysToCondensed(condensedRequest)
+    return OpenPAYGOMetricsShared.convertObjectKeysToCondensed(condensedRequest)
   }
 }
 

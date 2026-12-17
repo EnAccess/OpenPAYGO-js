@@ -121,7 +121,7 @@ class MetricsResponseHandler {
 
   getTokenCount() {
     const data = this._getSimpleData()
-    return data.token_count || null
+    return data.token_count ?? null
   }
 
   expectsTokenAnswer() {
@@ -134,10 +134,9 @@ class MetricsResponseHandler {
 
   expectsTimeAnswer() {
     const data = this._getSimpleData()
-    return (
+    return Boolean(
       data.active_until_timestamp_requested ||
-      data.active_seconds_left_requested ||
-      false
+        data.active_seconds_left_requested
     )
   }
 
@@ -151,9 +150,9 @@ class MetricsResponseHandler {
       this.response.active_until_timestamp = targetTimestamp
     } else if (data.active_seconds_left_requested) {
       const secondsLeft = targetDatetime
-        ? Math.max(0, (Date.now() - targetDatetime.getTime()) / 1000)
+        ? Math.round((targetDatetime.getTime() - Date.now()) / 1000)
         : 0
-      this.response.active_seconds_left = secondsLeft
+      this.response.active_seconds_left = Math.max(0, secondsLeft)
     } else {
       throw new Error("No time requested")
     }
@@ -186,13 +185,13 @@ class MetricsResponseHandler {
     const condensedAnswer = copy(this.response)
     if (this.secretKey) {
       condensedAnswer.auth =
-        OpenPAYGOMetricsShared.generateResponseSignatureFromData({
-          serialNumber: this.request.serial_number,
-          requestCount: this.request.request_count,
-          data: condensedAnswer,
-          timestamp: this.request.timestamp,
-          secretKey: this.secretKey,
-        })
+        OpenPAYGOMetricsShared.generateResponseSignatureFromData(
+          condensedAnswer,
+          this.secretKey,
+          this.request.serial_number,
+          this.request.timestamp,
+          this.request.request_count
+        )
     }
     return OpenPAYGOMetricsShared.convertObjectKeysToCondensed(condensedAnswer)
   }
@@ -200,14 +199,22 @@ class MetricsResponseHandler {
   _getSimpleData() {
     let data = copy(this.request.data)
     if (!data) return {}
-    if (!Array.isArray(data)) return data
+    if (!Array.isArray(data)) {
+      return OpenPAYGOMetricsShared.convertObjectKeysToSimple(data)
+    }
 
-    const dataOrder = this.dataFormat.data_order
+    const dataOrder = this.dataFormat?.data_order
     if (!dataOrder) throw new Error("Data Format does not contain data_order")
+    if (data.length > dataOrder.length) {
+      throw new Error(
+        "Additional variables not present in the data format: " +
+          JSON.stringify(data.slice(dataOrder.length))
+      )
+    }
 
     const cleanData = {}
     for (let i = 0; i < dataOrder.length; i++) {
-      cleanData[dataOrder[i]] = data[i] || null
+      cleanData[dataOrder[i]] = i < data.length ? data[i] : null
     }
 
     return OpenPAYGOMetricsShared.convertObjectKeysToSimple(cleanData)
@@ -217,13 +224,13 @@ class MetricsResponseHandler {
     const historicalData = copy(this.request.historical_data)
     if (!historicalData) return []
 
-    const historicalDataOrder = this.dataFormat.historical_data_order
+    const historicalDataOrder = this.dataFormat?.historical_data_order || []
     const cleanHistoricalData = []
 
     historicalData.forEach((timeStep) => {
       const timeStepData = {}
       if (Array.isArray(timeStep)) {
-        if (!historicalDataOrder) {
+        if (!historicalDataOrder.length) {
           throw new Error("Data Format does not contain historical_data_order")
         }
         for (let i = 0; i < historicalDataOrder.length; i++) {
@@ -271,7 +278,7 @@ class MetricsResponseHandler {
         lastTimestamp = new Date(timeStep.timestamp * 1000)
       } else {
         if (idx !== 0) {
-          const interval = this.dataFormat.historical_data_interval || 0
+          const interval = this.dataFormat?.historical_data_interval || 0
           lastTimestamp = new Date(lastTimestamp.getTime() + interval * 1000)
         }
         timeStep.timestamp = Math.floor(lastTimestamp.getTime() / 1000)
